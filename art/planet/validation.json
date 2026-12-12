@@ -1,0 +1,64 @@
+{
+  "source": "Blender 4.5.0",
+  "displayScale": "one radius unit = 3389.5 km",
+  "materials": 1,
+  "albedo": [
+    4096,
+    2048
+  ],
+  "normal": [
+    2048,
+    1024
+  ],
+  "models": [
+    {
+      "name": "SM_Mars_LOD0",
+      "triangles": 16128,
+      "vertices": 8066,
+      "uvLayers": 1,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_Mars_LOD1",
+      "triangles": 7520,
+      "vertices": 3762,
+      "uvLayers": 1,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_Mars_LOD2",
+      "triangles": 2208,
+      "vertices": 1106,
+      "uvLayers": 1,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "glbBytes": 5165516
+}
