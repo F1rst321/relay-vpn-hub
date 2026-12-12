@@ -1,0 +1,9 @@
+Mars surface map: Solar System Scope / INOVE.
+https://www.solarsystemscope.com/textures/
+https://www.solarsystemscope.com/textures/download/8k_mars.jpg
+Licensed under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+The source map is based on NASA imagery. Adaptations in Relay: downsampling,
+sand albedo grade, artist-derived surface normal relief, Blender UV sphere and
+PBR material, animated lighting. These adaptations are not a scientific DEM.
+Model and runtime lighting prepared for Relay. No remote texture requests at runtime.
