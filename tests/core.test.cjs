@@ -80,7 +80,7 @@ test('active Zapret bypasses only service domains and Discord, ahead of browser 
   assert.ok(config.route.rules.indexOf(domains)<config.route.rules.indexOf(browser));
   for(const domain of ['youtube.com','googlevideo.com','discord.com','discord.media'])assert.ok(domains.domain_suffix.includes(domain));
   for(const domain of ['google.com','googleapis.com','gstatic.com','example.com'])assert.equal(domains.domain_suffix.includes(domain),false);
-  assert.equal(config.dns.rules[0].server,'service-dns');assert.equal(config.dns.servers.find(s=>s.tag==='service-dns').detour,'direct');assert.equal(config.dns.reverse_mapping,true);assert.ok(config.route.rules.some(r=>r.action==='sniff'));
+  assert.equal(config.dns.rules[0].server,'service-dns');assert.equal(config.dns.servers.find(s=>s.tag==='service-dns').detour,undefined);assert.equal(config.dns.reverse_mapping,true);assert.ok(config.route.rules.some(r=>r.action==='sniff'));
   const fallback=buildConfig(parseLink(links[0]),[],true,0,{forceDiscord:true});assert.equal(fallback.route.rules.find(r=>r.domain_suffix).outbound,'vpn');assert.equal(fallback.dns.rules[0].server,'remote-dns');
   const off=buildConfig(parseLink(links[0]),[]);assert.equal(off.route.rules.some(r=>r.domain_suffix),false);
 });
