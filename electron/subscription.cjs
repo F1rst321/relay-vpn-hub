@@ -1,6 +1,6 @@
 const {parseImport}=require('./core.cjs');
 const {unwrapHapp,pageSubscriptions}=require('./happ.cjs');
-const CLIENT_AGENT='Relay/0.1.7',HAPP_AGENT='Happ/4.8.17';
+const CLIENT_AGENT='Relay/0.1.8',HAPP_AGENT='Happ/4.8.17';
 const isHTML=body=>/^\s*(?:<!doctype\s+html|<html\b)/i.test(body);
 function problem(message,code='SUBSCRIPTION_FORMAT'){const error=new Error(message);error.code=code;return error;}
 const enabled=value=>/^(true|1|yes)$/i.test(value||'');
