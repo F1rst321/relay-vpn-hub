@@ -145,7 +145,11 @@ function buildConfig(profile, exclusions, bypassEnabled = true, mixedPort = 0, o
   if (mixedPort) inbounds.push({type:'mixed',tag:'health-in',listen:'127.0.0.1',listen_port:mixedPort,...(options.healthAuth?{users:[{username:options.healthAuth.username,password:options.healthAuth.password}]}:{})});
   return {
     log:{level:'info',timestamp:true},
-    dns:{servers:[{type:'udp',tag:'remote-dns',server:'1.1.1.1',server_port:53,detour:'vpn'},{type:'local',tag:'local-dns'},...(serviceRoute==='direct'?[{type:'udp',tag:'service-dns',server:'1.1.1.1',server_port:53,detour:'direct'}]:[]),...(domains.length?[{type:'udp',tag:'bypass-dns',server:'1.1.1.1',server_port:53,detour:'direct'}]:[])],...(serviceRoute||domains.length?{rules:[...(serviceRoute?[{domain_suffix:SERVICE_DOMAINS,action:'route',server:serviceRoute==='direct'?'service-dns':'remote-dns'}]:[]),...(domains.length?[{domain_suffix:domains,action:'route',server:'bypass-dns'}]:[])],reverse_mapping:true}:{}),final:routing.defaultRoute==='direct'?'local-dns':'remote-dns',strategy:'prefer_ipv4'},
+    // sing-box 1.12 rejects an explicit `detour: "direct"` on the new UDP
+    // DNS server format at runtime ("detour to an empty direct outbound").
+    // Omitting detour gives the DNS server its normal direct dialer. Keep the
+    // VPN detour explicit so remote DNS still follows the tunnel.
+    dns:{servers:[{type:'udp',tag:'remote-dns',server:'1.1.1.1',server_port:53,detour:'vpn'},{type:'local',tag:'local-dns'},...(serviceRoute==='direct'?[{type:'udp',tag:'service-dns',server:'1.1.1.1',server_port:53}]:[]),...(domains.length?[{type:'udp',tag:'bypass-dns',server:'1.1.1.1',server_port:53}]:[])],...(serviceRoute||domains.length?{rules:[...(serviceRoute?[{domain_suffix:SERVICE_DOMAINS,action:'route',server:serviceRoute==='direct'?'service-dns':'remote-dns'}]:[]),...(domains.length?[{domain_suffix:domains,action:'route',server:'bypass-dns'}]:[])],reverse_mapping:true}:{}),final:routing.defaultRoute==='direct'?'local-dns':'remote-dns',strategy:'prefer_ipv4'},
     inbounds,
     outbounds:[{...profile.outbound,tag:'vpn'},{type:'direct',tag:'direct'}],
     route:{rules,final:routing.defaultRoute,auto_detect_interface:true,default_domain_resolver:'local-dns'}
