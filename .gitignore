@@ -1,0 +1,7 @@
+node_modules/
+release/
+Приложение/
+engine/*.exe
+.cache/
+test-results/
+.impeccable/
