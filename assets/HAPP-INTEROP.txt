@@ -1,0 +1,12 @@
+Relay implements local happ://crypt5 wire-format interoperability with Node.js
+cryptographic primitives (RSA wrapper and authenticated ChaCha20-Poly1305).
+No subscription URLs are sent to a decryption service, and remote page scripts
+are never evaluated by the importer.
+
+Interoperability reference and public protocol key material:
+https://github.com/LeeeeT/happ-decryptor
+commit 5a05cfe59f45db8684be26077ce28979a3ee3208
+https://github.com/Omegaplexx/hpwnr
+Only functional protocol key data is included; no emulator or third-party
+application binary is bundled. These are protocol-wide interoperability keys,
+not the user's subscription credentials.
