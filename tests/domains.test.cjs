@@ -10,6 +10,6 @@ test('website bypass and DNS rules precede a browser forced through VPN, while s
   const config=buildConfig(profile,[],true,0,{vpnApps:[{path:'C:\\Apps\\Browser.exe'}],bypassDomains:['example.org']});
   const domain=config.route.rules.findIndex(rule=>rule.domain_suffix?.includes('example.org'));
   const browser=config.route.rules.findIndex(rule=>rule.process_path?.includes('C:\\Apps\\Browser.exe'));
-  assert.ok(domain<browser);assert.equal(config.route.rules[domain].outbound,'direct');assert.equal(config.dns.rules[0].server,'bypass-dns');assert.equal(config.dns.servers.find(s=>s.tag==='bypass-dns').detour,'direct');assert.equal(config.dns.reverse_mapping,true);
+  assert.ok(domain<browser);assert.equal(config.route.rules[domain].outbound,'direct');assert.equal(config.dns.rules[0].server,'bypass-dns');assert.equal(config.dns.servers.find(s=>s.tag==='bypass-dns').detour,undefined);assert.equal(config.dns.reverse_mapping,true);
   const fallback=buildConfig(profile,[],true,0,{forceDiscord:true,bypassDomains:['discord.com']});assert.equal(fallback.route.rules.find(rule=>rule.domain_suffix?.includes('discord.com')).outbound,'vpn');
 });
