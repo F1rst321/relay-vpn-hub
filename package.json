@@ -1,6 +1,6 @@
 {
   "name": "potok-vpn-hub",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "VPN hub with application bypass routing for Windows",
   "main": "electron/main.cjs",
   "author": "Ilya / Relay project owner",
